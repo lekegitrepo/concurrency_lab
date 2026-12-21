@@ -18,7 +18,7 @@ class TenantMiddleware
     puts "  Middleware ID: #{object_id}"
     puts "  Environment ID: #{env.object_id}"
 
-    sleep 5
+    sleep 3
 
     env["current_tenant"] = @current_tenant
 
