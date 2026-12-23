@@ -8,7 +8,7 @@ class TenantMiddleware
   end
 
   def call(env)
-    @current_tenant = env['HTTP_X_TENANT_ID']
+    current_tenant = env['HTTP_X_TENANT_ID']
     request_tenant = env['HTTP_X_TENANT_ID']
 
     thread_id = Thread.current.object_id
@@ -20,11 +20,11 @@ class TenantMiddleware
 
     sleep 5
 
-    env["current_tenant"] = @current_tenant
+    env["current_tenant"] = current_tenant
 
     puts "[END] Tenant: #{request_tenant}"
     puts "  Expected tenant: #{request_tenant}"
-    puts "  Actual tenant: #{@current_tenant}"
+    puts "  Actual tenant: #{current_tenant}"
 
     @app.call(env)
   end
