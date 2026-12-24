@@ -7,8 +7,8 @@ use TenantMiddleware
 
 app = lambda do |env|
   response = {
-    requested_tenant: env["HTTP_X_TENANT_ID"],
-    resolved_tenant: env["current_tenant"],
+    requested_tenant: env['HTTP_X_TENANT_ID'],
+    resolved_tenant: env['current_tenant'],
     thread_id: Thread.current.object_id,
     environment_id: env.object_id
   }
