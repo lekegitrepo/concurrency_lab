@@ -15,7 +15,7 @@ app = lambda do |env|
 
   [
     200,
-    { "content-type" => "application/json" },
+    { "content-type" => 'application/json' },
     [JSON.generate(response)]
   ]
 end
